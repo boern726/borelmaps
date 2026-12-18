@@ -1,0 +1,39 @@
+% Project macros — shared by notes/main.tex and paper/*.tex
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+
+% --- status marker for gaps (keep visible; never remove silently) ---
+\newcommand{\gap}[1]{\textcolor{red}{\textbf{[GAP: #1]}}}
+\newcommand{\unverified}[1]{\textcolor{orange}{\textbf{[UNVERIFIED: #1]}}}
+
+% --- theorem environments ---
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% --- project notation (fill in) ---
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\DeclareMathOperator{\Jac}{Jac}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Aut}{Aut}
+
+% --- Borel maps project ---
+\newcommand{\Ainf}{A^{\infty}}
+\newcommand{\D}{\Delta}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\hull}[1]{\widehat{#1}}
+\newcommand{\dbar}{\bar\partial}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\dist}{dist}

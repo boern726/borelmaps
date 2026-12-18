@@ -1,0 +1,274 @@
+\documentclass[11pt]{amsart}
+\input{macros}
+\usepackage{hyperref}
+
+\title{Borel maps --- working notes}
+\author{B.\ Lamel}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+% Conventions:
+%   Every result carries a STATUS comment directly above it. Allowed values:
+%     proved (verified YYYY-MM-DD) | proved-modulo [label] | sketch | conjectural | false (see deadends §n)
+%   A sketch must contain at least one \gap{...}.
+%   Citations only from ../refs/refs.bib; anything else is \unverified{...}.
+
+\section{Setting and notation}
+
+For a compact set $K\subset\C^n$, $\Ainf(K)$ is the completion of the polynomials with
+respect to the seminorms
+\[
+  \norm{p}_{k} = \max_{\abs{\alpha}\le k}\ \sup_{K}\abs{\partial^\alpha p},\qquad k\in\N,
+\]
+where $\partial^\alpha$ are holomorphic derivatives. An element is a family
+$F=(f_\alpha)_\alpha$, $f_\alpha\in C(K)$. By the maximum principle each $f_\alpha$ extends
+to $\hull K$ with the same sup norm, so $\Ainf(K)=\Ainf(\hull K)$. For $q\in\hull K$ the
+\emph{Borel map} is
+\[
+  B_q\colon \Ainf(K)\to\C[[x-q]],\qquad B_q(F)=\sum_\alpha \frac{f_\alpha(q)}{\alpha!}(x-q)^\alpha .
+\]
+Background on $\Ainf(K)$ and the Borel map: \unverified{B\"orn's papers; exact references to be added}.
+
+$\D$ is the open unit disc, $\D(a,r)$ the disc of radius $r$ about $a$, $\T^2=(\partial\D)^2$.
+
+\section{The Izzo--Stout surfaces}
+
+We use the following from \cite{IzzoStout2015} (see \texttt{refs/refs.md} for what was checked).
+There is a compact set $X\subset\T^2$, due to Alexander \cite{Alexander1998}, with
+$\hull X\setminus X\neq\emptyset$, $\hull X\setminus X\subset\D^2$, and no analytic disc in
+$\hull X$. (Izzo--Stout use $E=E_1\cup\text{arcs}$ with $\hull E\setminus E=\hull{E_1}\setminus E_1$,
+$E_1$ Alexander's set; we write $X$ for the zero fibre.) The surface $\Sigma\subset\C^3$ is
+smooth, can be chosen totally real, the coordinate $w=z_3$ is real on $\Sigma$,
+$\Sigma\cap\{w=0\}=X\times\{0\}$, and
+\[
+  \hull\Sigma=\Sigma\cup\bigl(\hull X\times\{0\}\bigr).
+\]
+
+\section{Main question}
+
+% STATUS: conjectural
+\begin{conjecture}\label{conj:main}
+Let $\Sigma$ be as above. The Borel map $B_q$ of $\Ainf(\Sigma)$ is onto at every point
+$q\in\Sigma$ with $w(q)\neq 0$. At points of $(\hull X\setminus X)\times\{0\}$ surjectivity
+depends on the point: it fails over base points approached slowly by the branch points of
+the construction, and holds over base points approached rapidly.
+\end{conjecture}
+The first assertion and the failure at ``good'' points are sketched below; the last
+assertion is a guess without argument.
+
+\section{Results}
+
+\subsection{Reduction to Alexander's set}
+
+% STATUS: sketch
+\begin{proposition}\label{prop:reduction}
+Let $q\in\hull X$. If the Borel map of $\Ainf(\Sigma)$ is onto at $(q,0)$, then the Borel
+map of $\Ainf(X)$ is onto at $q$.
+\end{proposition}
+\begin{proof}
+For $F=(f_{(\alpha,j)})\in\Ainf(\Sigma)$, $\alpha\in\N^2$, put $RF=(f_{(\alpha,0)}|_{X\times\{0\}})_\alpha$.
+If $p_\nu\to F$ in $\Ainf(\Sigma)$ then $p_\nu(\cdot,0)\to RF$ in $\Ainf(X)$, since
+$X\times\{0\}\subset\Sigma$. Hence $RF\in\Ainf(X)$, and $B_q(RF)$ is the part of
+$B_{(q,0)}(F)$ of degree $0$ in $w$. \gap{trivial, but not independently verified}
+\end{proof}
+
+\subsection{Points off the zero fibre}
+
+% STATUS: sketch
+\begin{proposition}\label{prop:off-fibre}
+The Borel map of $\Ainf(\Sigma)$ is onto at every $q=(z_0,t_0)\in\Sigma$ with $t_0\neq0$.
+\end{proposition}
+\begin{proof}
+(1) $w(\Sigma)\subset\R$ is compact. For $\chi\in C^\infty(\R)$ there are polynomials
+$r_\nu$ in one variable with $r_\nu^{(j)}\to\chi^{(j)}$ uniformly on $w(\Sigma)$ for all $j$.
+Hence the jet of $\chi(w)$ (components $\chi^{(j)}(w)$ for $\partial_w^j$, zero otherwise)
+belongs to $\Ainf(\Sigma)$.
+
+(2) Let $J\not\ni0$ be a compact interval with $t_0$ in its interior,
+$\Sigma_J=\Sigma\cap\{w\in J\}$, and $\chi\equiv1$ near $t_0$, $\operatorname{supp}\chi\subset\operatorname{int}J$.
+If $p_\nu\to G$ in $\Ainf(\Sigma_J)$, then $\chi(w)p_\nu$ converges in all seminorms on
+$\Sigma$ (it is identically zero as a jet outside $\Sigma_J$) and each $\chi(w)p_\nu\in\Ainf(\Sigma)$,
+which is an algebra. So $\chi(w)\cdot\Ainf(\Sigma_J)\subset\Ainf(\Sigma)$ and $B_q$ is onto
+for $\Sigma$ iff it is onto for $\Sigma_J$.
+
+(3) $\Sigma_J$ is a compact piece of a totally real surface.
+\gap{polynomial convexity of $\Sigma_J$: only the argument $w(\hull{\Sigma_J})\subset J$ has been given}
+\gap{needs source: on a polynomially convex compact subset of a totally real manifold, every
+$\dbar$-flat jet is a limit of polynomials in all derivatives}
+Granting this, $\Ainf(\Sigma_J)$ consists of all compatible ($\dbar$-flat) jets, and
+surjectivity follows from Borel's theorem and almost analytic extension.
+\end{proof}
+
+\subsection{Alexander's construction, as used}
+
+From \cite{Alexander1998}: $V_\varepsilon\subset\D^2$ is a variety with $bV_\varepsilon\subset\T^2$,
+a double cover of $\D$ under $z$ branched exactly at $\varepsilon^2$ and at one point of
+$(-\varepsilon,0)$; $bV_\varepsilon$ consists of two disjoint circles, each mapped
+diffeomorphically onto $\partial\D$; and $V_\varepsilon\to\{w=z\}$ in the Hausdorff metric.
+Composition $V_1\circ V_2$ is given locally by composing branches, $V_2$ acting first.
+Lemma 3 of \cite{Alexander1998} produces from $V$ (unbranched over $\lambda$) a variety
+$W$ with $bW$ in a prescribed neighbourhood of $bV$ and new branching near $\lambda$, for
+all sufficiently small $\varepsilon$.
+
+\unverified{Reconstruction of Lemma 3, formulas unreadable in the scan:}
+$W=V\circ\Phi$, $\Phi=\varphi\circ V_\varepsilon\circ\varphi^{-1}$, with $\varphi$ a M\"obius
+automorphism of $\D$, $\varphi(0)=\lambda$. Thus $\Phi$ is a two-valued correspondence of
+$\D$ with
+\begin{itemize}
+\item[(A1)] $\abs{\Phi(z)-z}\le\eta$ on $\D$, where $\eta=\eta(\varepsilon,\lambda)\to0$ as $\varepsilon\to0$;
+\item[(A2)] exactly two branch points, both in $\D(\lambda,R)$, $R=C(\lambda)\varepsilon$;
+\item[(A3)] consequently the two branches $\varphi^{\pm}$ of $\Phi$ are single-valued and
+  holomorphic on $\D\setminus\overline{\D(\lambda,R)}$ (a loop around both branch points
+  has trivial monodromy).
+\end{itemize}
+The construction: $V_0=\{w=z\}$; $V_n=V_{n-1}\circ\Phi_n$ with data
+$\lambda_n\in\D(\alpha_n,\delta_n)$, $\varepsilon_n$, hence $\eta_n$, $R_n$; $(\alpha_n)$ dense
+in $\D$ with every term repeated infinitely often, $\delta_n\to0$; $X_n\subset\T^2$ compact
+neighbourhoods of $bV_n$, decreasing, with $bV_n\subset\operatorname{int}X_{n-1}$;
+$X=\bigcap_n X_n$. For $\sigma\in\{\pm\}^{\N}$ put
+\[
+  u_n^\sigma=\varphi_1^{\sigma_1}\circ\varphi_2^{\sigma_2}\circ\dots\circ\varphi_n^{\sigma_n}
+  \qquad(\varphi_n^{\sigma_n}\text{ acts first}),
+\]
+so that $V_n$ is locally the union of the graphs of the $u_n^\sigma$.
+
+\subsection{Formal branches}
+
+Fix $t_n>0$ and let $G=\D\setminus\bigcup_n\D(\lambda_n,t_n)$.
+
+% STATUS: sketch
+\begin{proposition}\label{prop:formal-branch}
+If each $\varepsilon_n$ is chosen small enough in terms of $t_1,\dots,t_n$ and
+$\lambda_1,\dots,\lambda_n$, then for all $z_0\in G$, all $\sigma$ and all $m$ the limit
+$u_\sigma^{(m)}(z_0)=\lim_n (u_n^\sigma)^{(m)}(z_0)$ exists. The point
+$q_\sigma=(z_0,u_\sigma(z_0))$ lies in $\hull X\setminus X$.
+\end{proposition}
+\begin{proof}
+Let $\rho_n$ be the radius of analyticity of $u_n^\sigma$ at $z_0$, $d_n$ the distance from
+$z_0$ to the branch points of $\Phi_n$. Since $u_n=u_{n-1}\circ\varphi_n$ and (A1),
+$\rho_n\ge\min(d_n,\rho_{n-1}-\eta_n)$. Require $R_n\le t_n/2$, so $d_n\ge t_n/2$, and
+$\eta_n\le2^{-n-2}\min_{l\le n}t_l$. With $\tau_n=\tfrac14(1+2^{-n})\min_{l\le n}t_l$ induction
+gives $\rho_n\ge\tau_n$.
+On $\D(z_0,\tau_n/4)$, by $\abs{u_{n-1}}\le1$, Cauchy's estimate for $u_{n-1}'$ and (A1),
+$\abs{u_n-u_{n-1}}\le2\eta_n/\tau_{n-1}$. Cauchy's estimate again:
+\[
+  \abs{(u_n-u_{n-1})^{(m)}(z_0)}\le m!\,(4/\tau_n)^m\,2\eta_n/\tau_{n-1}.
+\]
+Requiring also $\eta_n\le2^{-n}\tau_n^{\,n+1}$ makes this summable in $n$ for each $m$.
+Finally $bV_n\subset X_k$ for $n>k$, so $V_n\subset\hull{X_k}$ and
+$q_\sigma\in\bigcap_k\hull{X_k}=\hull X$; $q_\sigma\in\D^2$.
+\gap{rests on the reconstruction (A1)--(A3); the constant $C(\lambda)$ is asserted, not computed}
+\gap{compatibility of the extra smallness of $\varepsilon_n$ with Alexander's other
+requirements, including his condition $(*)$ in Lemma 3}
+\gap{the inclusion of the segment between $z$ and $\varphi_n(z)$ in $\D(z_0,\tau_{n-1}/2)$
+and the constants in the induction have not been rechecked}
+\end{proof}
+
+\subsection{Bounds along the formal branch}
+
+For $z_0$, $\sigma$ as above and a polynomial $p$ let
+\[
+  D^m p=\Bigl(\frac{d}{dz}\Bigr)^m p\bigl(z,u_\sigma(z)\bigr)\Big|_{z=z_0},
+\]
+computed formally from the jet of $u_\sigma$ at $z_0$; $D^m$ is a differential operator of
+order $m$ at $q_\sigma$. Let $H_l=\D(\lambda_l,2R_l)$.
+
+% STATUS: sketch
+\begin{proposition}\label{prop:bound}
+Assume in addition $\sum_{j>l}\eta_j\le R_l$ for all $l$, and
+$S_m(z_0):=\sum_l R_l\,\dist(z_0,H_l)^{-m-1}<\infty$ for all $m$ (true for all $z_0\in G$ if
+$R_l\le2^{-l}t_l^{\,l}$). Then for all polynomials $p$ and all $m$
+\[
+  \abs{D^m p}\le M_m\,\norm{p}_{X},\qquad
+  M_m=m!\,\bigl[(1-\abs{z_0})^{-m-1}+2S_m(z_0)\bigr],
+\]
+where $\norm{p}_X=\sup_X\abs p$.
+\end{proposition}
+\begin{proof}
+(1) \emph{Single-valuedness.} By induction on $n$, for every $\sigma$ the branch $u_n^\sigma$
+is single-valued and holomorphic on
+$\Omega_n=\D\setminus\bigcup_{l\le n}\overline{\D(\lambda_l,R_l+\sum_{l<j\le n}\eta_j)}\supset\D\setminus\bigcup_{l\le n}\overline{H_l}$:
+by (A3) $\varphi_n^\pm$ is single-valued off $\D(\lambda_n,R_n)$, and by (A1) it maps
+$\Omega_n$ into $\Omega_{n-1}$.
+\gap{induction not rechecked; in particular that $\varphi_n^\pm(\Omega_n)\subset\Omega_{n-1}$ near $\partial\D$}
+
+(2) \emph{Cauchy's formula.} $f_n(z)=p(z,u_n^\sigma(z))$ is holomorphic on $\Omega_n$ and
+$\abs{f_n}\le\sup_{V_n}\abs p$. Cauchy's formula on $\{\abs z<r\}\setminus\bigcup_{l\le n}\overline{H_l}$, $r\to1$:
+\[
+  \abs{f_n^{(m)}(z_0)}\le m!\,\sup_{V_n}\abs p\,\Bigl[(1-\abs{z_0})^{-m-1}+\sum_{l\le n}2R_l\,\dist(z_0,H_l)^{-m-1}\Bigr].
+\]
+\gap{bookkeeping for holes meeting the circle $\abs z=r$ and for overlapping holes only indicated}
+
+(3) \emph{Limit.} $\sup_{V_n}\abs p\le\norm{p}_{X_{n-1}}\to\norm{p}_X$ by the maximum principle
+and $bV_n\subset\operatorname{int}X_{n-1}$, and $f_n^{(m)}(z_0)\to D^mp$ by
+Proposition~\ref{prop:formal-branch}.
+\end{proof}
+
+% STATUS: sketch
+\begin{corollary}\label{cor:not-onto}
+Under the assumptions of Proposition~\ref{prop:bound}, the Borel map of $\Ainf(X)$ is not
+onto at $q_\sigma$, and the Borel map of $\Ainf(\Sigma)$ is not onto at $(q_\sigma,0)$.
+\end{corollary}
+\begin{proof}
+Let $\gamma(t)=(z_0+t,u_\sigma(z_0+t))$ (formal). Composition with $\gamma$ maps $\C[[z,w]]$
+onto $\C[[t]]$, and the $m$-th coefficient of $B_{q_\sigma}(F)\circ\gamma$ is $D^mF/m!$, where
+$D^m$ extends to $\Ainf(X)$ by Proposition~\ref{prop:bound} with
+$\abs{D^mF}\le M_m\norm{f_0}_X$. So the image of $B_{q_\sigma}$ composed with $\gamma$ lies in
+$\{\sum c_mt^m:\ \sup_m\abs{c_m}m!/M_m<\infty\}\neq\C[[t]]$. For $\Sigma$ use
+Proposition~\ref{prop:reduction}.
+\gap{depends on Propositions \ref{prop:formal-branch} and \ref{prop:bound}; requires that the
+set $E_1$ in the Izzo--Stout construction may be taken to be $X$ with these parameters}
+\end{proof}
+
+\begin{remark}
+The functionals $D^m$ are bounded for the sup norm, so $D^1$ is a bounded point derivation
+on $P(X)$ at $q_\sigma$ and there are bounded ``higher point derivations'' of all orders, in
+a hull without analytic discs. $M_m/m!$ cannot grow geometrically:
+\unverified{by B\"orn's theorem that convergence directions of the Borel image are the
+analytic discs through the point} this would give an analytic disc.
+\end{remark}
+
+\subsection{The hull is not smooth}
+
+% STATUS: sketch
+\begin{proposition}\label{prop:not-smooth}
+No relatively open subset of $\hull X\setminus X$ is a $C^1$ submanifold of $\C^2$ (of any
+dimension). Hence $\hull\Sigma$ is not a $C^1$ manifold near any point of
+$(\hull X\setminus X)\times\{0\}$.
+\end{proposition}
+\begin{proof}
+The fibres of $\hull X\setminus X$ under $z$ are totally disconnected \cite{Alexander1998}, so
+its topological dimension is at most $2$ \gap{needs source: Hurewicz's theorem on
+dimension-lowering maps, with hypotheses}. A $C^1$ surface piece whose tangent planes are
+complex on an open set contains a holomorphic curve, which is excluded. Otherwise it
+contains a totally real piece; its points are local peak points, hence peak points for
+$P(\hull X)$ \gap{needs source: Rossi's local peak set theorem}, hence lie in $X$. The same
+argument excludes $C^1$ arcs; isolated points are excluded by the local maximum modulus
+principle \gap{needs source}.
+\end{proof}
+
+\begin{remark}\label{rem:not-subanalytic}
+$\Sigma$ is $C^\infty$ and totally real but not subanalytic: $\Sigma\cap\{w=0\}=X\times\{0\}$
+and the fibres of $X$ are totally disconnected with infinitely many points.
+\gap{that the fibres of $X$ are infinite on a set of base points is not checked}
+\end{remark}
+
+\section{Open points and heuristics}
+
+\begin{itemize}
+\item Base points in infinitely many $\D(\lambda_l,t_l)$ (a dense $G_\delta$): no formal
+  branch is available; guess: Borel map onto. No argument.
+\item Is every point of $\hull X$ over $z_0\in G$ of the form $q_\sigma$? Needs $X_n$ thin
+  and $\hull{bV_n}=\overline{V_n}$.
+\item Uniqueness of the formal branch at $q_\sigma$ (different $\sigma$ may give the same point).
+\item Reformulation of surjectivity via Eidelheit's theorem: \unverified{recalled from memory}.
+\end{itemize}
+
+\section{Examples and computations}
+% Reference files in ../computations/ by name.
+
+\bibliographystyle{amsplain}
+\bibliography{../refs/refs}
+\end{document}
