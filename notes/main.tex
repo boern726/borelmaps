@@ -35,16 +35,40 @@ $\D$ is the open unit disc, $\D(a,r)$ the disc of radius $r$ about $a$, $\T^2=(\
 
 \section{The Izzo--Stout surfaces}
 
-We use the following from \cite{IzzoStout2015} (see \texttt{refs/refs.md} for what was checked).
-There is a compact set $X\subset\T^2$, due to Alexander \cite{Alexander1998}, with
-$\hull X\setminus X\neq\emptyset$, $\hull X\setminus X\subset\D^2$, and no analytic disc in
-$\hull X$. (Izzo--Stout use $E=E_1\cup\text{arcs}$ with $\hull E\setminus E=\hull{E_1}\setminus E_1$,
-$E_1$ Alexander's set; we write $X$ for the zero fibre.) The surface $\Sigma\subset\C^3$ is
-smooth, can be chosen totally real, the coordinate $w=z_3$ is real on $\Sigma$,
-$\Sigma\cap\{w=0\}=X\times\{0\}$, and
+\subsection{Alexander's set}
+By \cite{Alexander1998} there is a compact set $X\subset\T^2$ with
+$\hull X\setminus X\neq\emptyset$, $\hull X\setminus X\subset\D^2$, and such that
+$\hull X\setminus X$ contains no analytic disc.
+
+\subsection{Definition of $\Sigma$}
+Izzo and Stout \cite[Theorem 1.1]{IzzoStout2015} show: for every compact surface $S_0$
+(with or without boundary) there is a smooth surface $\Sigma\subset\C^3$ homeomorphic to
+$S_0$ such that $\hull\Sigma\setminus\Sigma$ is nonempty and contains no analytic disc;
+$\Sigma$ can be chosen totally real. Throughout these notes $\Sigma$ denotes one such
+surface, and we use only the following description of it, with coordinates
+$(z_1,z_2,w)$ on $\C^3$:
+\begin{itemize}
+\item[($\Sigma$1)] $\Sigma=\Gamma_F=\{(\zeta,F(\zeta)):\zeta\in S\}$ is the graph of a smooth
+  complex-valued function $F$ on a smooth compact surface $S\subset\C^2$.
+\item[($\Sigma$2)] $E:=F^{-1}(0)\subset\T^2$, a neighbourhood of $E$ in $S$ lies in $\T^2$, and
+  $E=X\cup A$ with $X$ Alexander's set (chosen in a thin annulus around the diagonal of
+  $\T^2$) and $A$ a finite union of circular arcs in $\T^2$, with
+  $\hull E\setminus E=\hull X\setminus X$ \cite[Section 5]{IzzoStout2015}.
+\item[($\Sigma$3)] $P(F(S))=C(F(S))$ and for $t\neq0$ every compact subset $K$ of
+  $F^{-1}(t)$ is polynomially convex with $P(K)=C(K)$.
+\item[($\Sigma$4)] $F(S)\subset\R\cup i\R$.
+\end{itemize}
+By \cite[Corollary 3.2]{IzzoStout2015}, ($\Sigma$1)--($\Sigma$3) give
 \[
-  \hull\Sigma=\Sigma\cup\bigl(\hull X\times\{0\}\bigr).
+  \hull\Sigma=\Sigma\cup\bigl(\hull E\times\{0\}\bigr),\qquad
+  \hull\Sigma\setminus\Sigma=(\hull X\setminus X)\times\{0\},\qquad \Sigma\cap\{w=0\}=E\times\{0\}.
 \]
+\unverified{($\Sigma$1)--($\Sigma$4) are stated in \cite{IzzoStout2015} for the graph of $f$
+over the open disc of their Theorem 1.2, where the range of $f$ lies in $[-1,1]\cup i\R$.
+The compact surfaces of Theorem 1.1 are obtained in their Sections 6 and 11 by gluing a
+(rescaled) copy of that disc into a closed surface and taking the graph of a function
+equal to $f+c$ there, $c$ a real constant. That ($\Sigma$1)--($\Sigma$4) hold for the final
+$\Sigma$ after an affine change of coordinates has not been checked line by line.}
 
 \section{Main question}
 
@@ -64,13 +88,13 @@ assertion is a guess without argument.
 
 % STATUS: sketch
 \begin{proposition}\label{prop:reduction}
-Let $q\in\hull X$. If the Borel map of $\Ainf(\Sigma)$ is onto at $(q,0)$, then the Borel
-map of $\Ainf(X)$ is onto at $q$.
+Let $q\in\hull E$. If the Borel map of $\Ainf(\Sigma)$ is onto at $(q,0)$, then the Borel
+map of $\Ainf(E)$ is onto at $q$.
 \end{proposition}
 \begin{proof}
-For $F=(f_{(\alpha,j)})\in\Ainf(\Sigma)$, $\alpha\in\N^2$, put $RF=(f_{(\alpha,0)}|_{X\times\{0\}})_\alpha$.
-If $p_\nu\to F$ in $\Ainf(\Sigma)$ then $p_\nu(\cdot,0)\to RF$ in $\Ainf(X)$, since
-$X\times\{0\}\subset\Sigma$. Hence $RF\in\Ainf(X)$, and $B_q(RF)$ is the part of
+For $F=(f_{(\alpha,j)})\in\Ainf(\Sigma)$, $\alpha\in\N^2$, put $RF=(f_{(\alpha,0)}|_{E\times\{0\}})_\alpha$.
+If $p_\nu\to F$ in $\Ainf(\Sigma)$ then $p_\nu(\cdot,0)\to RF$ in $\Ainf(E)$, since
+$E\times\{0\}\subset\Sigma$. Hence $RF\in\Ainf(E)$, and $B_q(RF)$ is the part of
 $B_{(q,0)}(F)$ of degree $0$ in $w$. \gap{trivial, but not independently verified}
 \end{proof}
 
@@ -81,20 +105,23 @@ $B_{(q,0)}(F)$ of degree $0$ in $w$. \gap{trivial, but not independently verifie
 The Borel map of $\Ainf(\Sigma)$ is onto at every $q=(z_0,t_0)\in\Sigma$ with $t_0\neq0$.
 \end{proposition}
 \begin{proof}
-(1) $w(\Sigma)\subset\R$ is compact. For $\chi\in C^\infty(\R)$ there are polynomials
-$r_\nu$ in one variable with $r_\nu^{(j)}\to\chi^{(j)}$ uniformly on $w(\Sigma)$ for all $j$.
-Hence the jet of $\chi(w)$ (components $\chi^{(j)}(w)$ for $\partial_w^j$, zero otherwise)
-belongs to $\Ainf(\Sigma)$.
+(1) By ($\Sigma$4), $s:=w^2$ is real on $\Sigma$, with compact range $s(\Sigma)\subset\R$. For
+$\chi\in C^\infty(\R)$ there are polynomials $r_\nu$ in one variable with
+$r_\nu^{(j)}\to\chi^{(j)}$ uniformly on $s(\Sigma)$ for all $j$. Then $r_\nu(w^2)$ are
+polynomials converging in $\Ainf(\Sigma)$; the limit is the jet of $\chi(w^2)$, whose
+components are obtained from the $\chi^{(j)}(w^2)$ by the chain rule.
 
-(2) Let $J\not\ni0$ be a compact interval with $t_0$ in its interior,
-$\Sigma_J=\Sigma\cap\{w\in J\}$, and $\chi\equiv1$ near $t_0$, $\operatorname{supp}\chi\subset\operatorname{int}J$.
-If $p_\nu\to G$ in $\Ainf(\Sigma_J)$, then $\chi(w)p_\nu$ converges in all seminorms on
-$\Sigma$ (it is identically zero as a jet outside $\Sigma_J$) and each $\chi(w)p_\nu\in\Ainf(\Sigma)$,
-which is an algebra. So $\chi(w)\cdot\Ainf(\Sigma_J)\subset\Ainf(\Sigma)$ and $B_q$ is onto
-for $\Sigma$ iff it is onto for $\Sigma_J$.
+(2) Let $J\not\ni0$ be a compact interval with $t_0^2$ in its interior,
+$\Sigma_J=\Sigma\cap\{w^2\in J\}$, and $\chi\equiv1$ near $t_0^2$,
+$\operatorname{supp}\chi\subset\operatorname{int}J$.
+If $p_\nu\to G$ in $\Ainf(\Sigma_J)$, then $\chi(w^2)p_\nu$ converges in all seminorms on
+$\Sigma$ (it is identically zero as a jet outside $\Sigma_J$) and each
+$\chi(w^2)p_\nu\in\Ainf(\Sigma)$, which is an algebra. So
+$\chi(w^2)\cdot\Ainf(\Sigma_J)\subset\Ainf(\Sigma)$ and $B_q$ is onto for $\Sigma$ iff it is
+onto for $\Sigma_J$.
 
-(3) $\Sigma_J$ is a compact piece of a totally real surface.
-\gap{polynomial convexity of $\Sigma_J$: only the argument $w(\hull{\Sigma_J})\subset J$ has been given}
+(3) $\Sigma_J$ is a compact piece of a totally real surface, disjoint from the zero fibre.
+\gap{polynomial convexity of $\Sigma_J$: only the argument $w^2(\hull{\Sigma_J})\subset J$ has been given}
 \gap{needs source: on a polynomially convex compact subset of a totally real manifold, every
 $\dbar$-flat jet is a limit of polynomials in all derivatives}
 Granting this, $\Ainf(\Sigma_J)$ consists of all compatible ($\dbar$-flat) jets, and
@@ -208,18 +235,19 @@ Proposition~\ref{prop:formal-branch}.
 
 % STATUS: sketch
 \begin{corollary}\label{cor:not-onto}
-Under the assumptions of Proposition~\ref{prop:bound}, the Borel map of $\Ainf(X)$ is not
-onto at $q_\sigma$, and the Borel map of $\Ainf(\Sigma)$ is not onto at $(q_\sigma,0)$.
+Under the assumptions of Proposition~\ref{prop:bound}, the Borel maps of $\Ainf(X)$ and of
+$\Ainf(E)$ are not onto at $q_\sigma$, and the Borel map of $\Ainf(\Sigma)$ is not onto at
+$(q_\sigma,0)$.
 \end{corollary}
 \begin{proof}
 Let $\gamma(t)=(z_0+t,u_\sigma(z_0+t))$ (formal). Composition with $\gamma$ maps $\C[[z,w]]$
 onto $\C[[t]]$, and the $m$-th coefficient of $B_{q_\sigma}(F)\circ\gamma$ is $D^mF/m!$, where
 $D^m$ extends to $\Ainf(X)$ by Proposition~\ref{prop:bound} with
 $\abs{D^mF}\le M_m\norm{f_0}_X$. So the image of $B_{q_\sigma}$ composed with $\gamma$ lies in
-$\{\sum c_mt^m:\ \sup_m\abs{c_m}m!/M_m<\infty\}\neq\C[[t]]$. For $\Sigma$ use
-Proposition~\ref{prop:reduction}.
-\gap{depends on Propositions \ref{prop:formal-branch} and \ref{prop:bound}; requires that the
-set $E_1$ in the Izzo--Stout construction may be taken to be $X$ with these parameters}
+$\{\sum c_mt^m:\ \sup_m\abs{c_m}m!/M_m<\infty\}\neq\C[[t]]$. The same holds for $\Ainf(E)$
+since $\norm{p}_X\le\norm{p}_E$. For $\Sigma$ use Proposition~\ref{prop:reduction}.
+\gap{depends on Propositions \ref{prop:formal-branch} and \ref{prop:bound}; requires that Alexander's
+set in ($\Sigma$2) may be taken to be $X$ built with these parameters}
 \end{proof}
 
 \begin{remark}
@@ -250,8 +278,8 @@ principle \gap{needs source}.
 \end{proof}
 
 \begin{remark}\label{rem:not-subanalytic}
-$\Sigma$ is $C^\infty$ and totally real but not subanalytic: $\Sigma\cap\{w=0\}=X\times\{0\}$
-and the fibres of $X$ are totally disconnected with infinitely many points.
+$\Sigma$ is $C^\infty$ and totally real but not subanalytic: $\Sigma\cap\{w=0\}=E\times\{0\}$,
+$E=X\cup A$, and the fibres of $X$ are totally disconnected with infinitely many points.
 \gap{that the fibres of $X$ are infinite on a set of base points is not checked}
 \end{remark}
 

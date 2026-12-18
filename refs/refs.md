@@ -26,7 +26,10 @@ One block per key in `refs.bib`.
 - **Verified via:** arXiv abs page (metadata) and arXiv PDF read through a fetch tool on
   2026-12-17.
 - **Note:** published version not yet looked up (see candidates.md). Statements were
-  relayed by the fetch tool's summary, not read line by line.
+  relayed by the fetch tool's summary (2026-12-17 and again 2026-12-18), not read line by
+  line. Theorem 1.2: the function f on the open disc is complex-valued with range in
+  [−1,1] ∪ iR and f^{-1}(0) = E. That properties (Σ1)–(Σ4) of notes/main.tex hold for the
+  compact surfaces of Theorem 1.1 (Sections 6, 11: gluing, graph of f + c) is unchecked.
 
 ### IzzoEtAl2016
 - **Used for:** background only — smooth manifolds with hulls without analytic structure.

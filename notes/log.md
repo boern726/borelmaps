@@ -11,6 +11,12 @@ Outcome vocabulary: **proved / partial / failed / exploratory / computation / li
 **Did:**
 - Seeded the repo from the template and wrote up the chat session of 2026-12-17/18.
 - Answered: is the hull in the Izzo–Stout examples smooth? No.
+- Börn: Σ was not defined on p. 1 of the notes. Added a definition (§2.2, properties
+  (Σ1)–(Σ4)) after re-reading Izzo–Stout Theorems 1.1, 1.2, Cor. 3.2, Lemma 3.3, Lemma 6.1.
+- Correction found while doing so: the graphing function is complex-valued with range in
+  R ∪ iR, so w is NOT real on Σ (as assumed on 2026-12-17). `prop:off-fibre` now uses
+  cut-offs in w^2, which is real. Also: the zero fibre is E = X ∪ arcs, not X; statements
+  adjusted (`prop:reduction`, `cor:not-onto`).
 **Result:** `prop:not-smooth` (sketch): X̂ \ X is nowhere a C^1 manifold of any dimension;
 Σ is C^∞ and totally real but not subanalytic (`rem:not-subanalytic`).
 **Verification:** none (sketch only)

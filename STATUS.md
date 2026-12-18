@@ -11,7 +11,7 @@ compute the Borel map for the Izzo–Stout surfaces Σ ⊂ C^3 (smooth, totally 
 nontrivial without analytic discs).
 
 ## Target statement (original)
-> Let Σ ⊂ C^3 be an Izzo–Stout surface, with hull Σ ∪ (X̂ × {0}), X ⊂ T^2 Alexander's set.
+> Let Σ ⊂ C^3 be an Izzo–Stout surface (defined in notes/main.tex §2: graph over a surface in C^2, zero fibre E = X ∪ arcs ⊂ T^2, X Alexander's set), with hull Σ ∪ (X̂ × {0}).
 > Is the Borel map B_q : A^∞(Σ) → C[[z_1,z_2,w]] onto (a) at points q ∈ Σ off the zero
 > fibre, (b) at points q of the hull part (X̂ \ X) × {0}?
 
