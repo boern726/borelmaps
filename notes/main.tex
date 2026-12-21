@@ -283,6 +283,193 @@ $E=X\cup A$, and the fibres of $X$ are totally disconnected with infinitely many
 \gap{that the fibres of $X$ are infinite on a set of base points is not checked}
 \end{remark}
 
+\section{The injective case}\label{sec:injective}
+
+\subsection{Statements}
+B\"orn's conjecture (2026-12-21): for subanalytic compact $K$, the hull has complex
+structure through $q\in K$ if and only if $B_q$ is not onto; in the special case where
+$B_q$ is injective, the hull should contain an open neighbourhood of $q$.
+
+% STATUS: conjectural
+\begin{conjecture}[injective case, as posed]\label{conj:injective}
+Let $K\subset\C^n$ be compact and subanalytic, $q\in K$. If $B_q$ is injective on
+$\Ainf(K)$, then $q$ is an interior point of $\hull K$.
+\end{conjecture}
+For $n\ge2$ this is false as stated (Example~\ref{ex:disc}); the working statement for
+$n\ge 2$ is: \emph{if $B_q$ is injective, then the germ of $\hull K$ at $q$ is a complex
+analytic germ of positive dimension}. For $n=1$ see Proposition~\ref{prop:planar}.
+
+Notation: for $H=(h_\alpha)\in\Ainf(K)$ we write $h_0$ for the component with $\alpha=0$,
+regarded as a continuous function on $\hull K$.
+
+\subsection{Flat elements from maximum points}
+
+% STATUS: proved (verified 2026-12-21)
+\begin{proposition}\label{prop:max-flat}
+Let $K\subset\C^n$ be compact, $q\in\hull K$, and $H=(h_\alpha)\in\Ainf(K)$ with
+$\abs{h_0}\le1$ on $K$, $h_0(q)=1$, and $h_0\not\equiv1$ on $K$. Then there is
+$F\in\Ainf(K)$, $F\neq0$, with $B_q(F)=0$. In particular $B_q$ is not injective.
+\end{proposition}
+\begin{proof}
+\emph{The function $g$.} Let $s(\zeta)=(1-\zeta)^{-1/2}$ (principal branch) and
+$g(\zeta)=\exp(-s(\zeta))$ on $\C\setminus[1,\infty)$. Since $s'=\tfrac12s^3$, induction
+gives $g^{(j)}=g\cdot Q_j(s)$ with polynomials $Q_j$. For $\zeta\in\overline\D\setminus\{1\}$
+we have $\operatorname{Re}(1-\zeta)\ge0$, $1-\zeta\ne0$, hence $\abs{\arg(1-\zeta)}\le\pi/2$,
+$\abs{\arg s}\le\pi/4$ and $\operatorname{Re}s\ge\abs{s}/\sqrt2=\abs{1-\zeta}^{-1/2}/\sqrt2$.
+Thus $\abs{g^{(j)}(\zeta)}\le\abs{Q_j(s)}e^{-\abs s/\sqrt2}\to0$ as $\zeta\to1$ in
+$\overline\D\setminus\{1\}$. Define $\gamma_j\in C(\overline\D)$ by $\gamma_j=g^{(j)}$ on
+$\overline\D\setminus\{1\}$, $\gamma_j(1)=0$. Note $\gamma_0(\zeta)\ne0$ for $\zeta\ne1$.
+
+\emph{Chain rule.} For $\alpha\ne0$ there are universal polynomials $P_{\alpha,j}$,
+$1\le j\le\abs\alpha$, in the variables $(y_\beta)_{0<\beta\le\alpha}$ such that for every
+polynomial $T$ in one variable and every polynomial $p$ on $\C^n$
+\[
+  \partial^\alpha(T\circ p)=\sum_{j=1}^{\abs\alpha}T^{(j)}(p)\,P_{\alpha,j}\bigl((\partial^\beta p)_\beta\bigr).
+\]
+For continuous functions $c_j$ on a set containing $h_0(\hull K)$ put
+$\Psi(c;H)_0=c_0\circ h_0$ and
+$\Psi(c;H)_\alpha=\sum_{j=1}^{\abs\alpha}c_j(h_0)P_{\alpha,j}((h_\beta)_\beta)$; these are
+continuous functions on $\hull K$.
+
+\emph{Step 1.} All sup norms below are over $\hull K$; recall that for polynomials
+$\sup_{\hull K}=\sup_K$, so convergence in $\Ainf(K)$ is uniform convergence of all
+derivatives on $\hull K$, and $\abs{h_0}\le1$ on $\hull K$. Let $p_\nu\to H$ in $\Ainf(K)$,
+$0<r<1$, $g_r(\zeta)=g(r\zeta)$, holomorphic on $\abs\zeta<1/r$, and
+$\rho=\tfrac12(1+1/r)$. Let $T_N$ be the Taylor polynomial of $g_r$ of degree $N$ at $0$;
+then $T_N^{(j)}\to g_r^{(j)}$ uniformly on $\overline{\D(0,\rho)}$ for each $j$. Since
+$\sup_{\hull K}\abs{p_\nu}=\sup_K\abs{p_\nu}\to\sup_K\abs{h_0}\le1<\rho$, for
+$\nu\ge\nu_0$ we have $p_\nu(\hull K)\subset\D(0,\rho)$. For fixed $N$, as $\nu\to\infty$,
+$\partial^\alpha(T_N\circ p_\nu)\to\Psi(T_N^{(\cdot)};H)_\alpha$ uniformly on $\hull K$
+(uniform continuity of $T_N^{(j)}$ on $\overline{\D(0,\rho)}$ and of the $P_{\alpha,j}$ on
+bounded sets). Since $T_N\circ p_\nu$ are polynomials, $\Psi(T_N^{(\cdot)};H)\in\Ainf(K)$ by
+definition; below we use that $\Ainf(K)$ is closed under limits in the seminorms. As $N\to\infty$,
+$\Psi(T_N^{(\cdot)};H)_\alpha\to\Psi(g_r^{(\cdot)};H)_\alpha$ uniformly on $\hull K$, because
+$h_0(\hull K)\subset\overline\D\subset\overline{\D(0,\rho)}$. Hence
+$G_r:=\Psi(g_r^{(\cdot)};H)\in\Ainf(K)$.
+
+\emph{Step 2.} $g_r^{(j)}(\zeta)=r^jg^{(j)}(r\zeta)=r^j\gamma_j(r\zeta)$ for
+$\zeta\in\overline\D$, and $\gamma_j$ is uniformly continuous on $\overline\D$, so
+$g_r^{(j)}\to\gamma_j$ uniformly on $\overline\D$ as $r\to1$. Hence
+$G_r\to F:=\Psi(\gamma;H)$ in every seminorm, and $F\in\Ainf(K)$.
+
+\emph{Step 3.} All convergences in Steps 1 and 2 are uniform on $\hull K$, so the
+extension of $F_\alpha$ to $\hull K$ is given by the formula $\Psi(\gamma;H)_\alpha$ there.
+Since $h_0(q)=1$ and $\gamma_j(1)=0$ for all $j$, $F_\alpha(q)=0$ for all
+$\alpha$, i.e.\ $B_q(F)=0$.
+
+\emph{Step 4.} $F_0=\gamma_0\circ h_0$ is nonzero at every point of $K$ where $h_0\ne1$.
+\end{proof}
+
+% STATUS: proved (verified 2026-12-21)
+\begin{corollary}\label{cor:max-const}
+Let $K\subset\C^n$ be compact, $q\in\hull K$, and $B_q$ injective. If $H\in\Ainf(K)$ and
+$\abs{h_0(q)}=\max_K\abs{h_0}$, then $h_0$ is constant on $K$. In particular, if $p$ is a
+polynomial with $\operatorname{Re}p(q)=\max_K\operatorname{Re}p$, then $p$ is constant on $K$.
+\end{corollary}
+\begin{proof}
+If $h_0(q)=0$ then $h_0\equiv0$ on $K$. Otherwise $H/h_0(q)$ satisfies the
+hypotheses of Proposition~\ref{prop:max-flat} unless $h_0\equiv h_0(q)$ on $K$; since
+$B_q$ is linear and injective, its kernel is trivial, so $h_0\equiv h_0(q)$ on $K$. For the second statement let $t>0$ and
+$H_t=\exp(t(p-p(q)))$, which lies in $\Ainf(K)$ as the limit of the Taylor partial sums of
+$\exp$ composed with $t(p-p(q))$ (all derivatives converge uniformly on $K$). Its
+component of order $0$ has modulus $\exp(t\operatorname{Re}(p-p(q)))\le1$ on $K$ and value
+$1$ at $q$. Hence $\exp(t(p-p(q)))\equiv1$ on $K$ for all $t>0$, so for $x\in K$,
+$t(p(x)-p(q))\in2\pi i\Z$ for all $t>0$, which forces $p(x)=p(q)$.
+\end{proof}
+
+% STATUS: proved (verified 2026-12-21)
+\begin{corollary}\label{cor:convex}
+Let $K\subset\C^n$ be compact, $q\in K$, and $B_q$ injective. Then the real affine span
+$S$ of $K$ is a complex affine subspace of $\C^n$, and $q$ lies in the relative interior
+of the convex hull of $K$ (relative to $S$).
+\end{corollary}
+\begin{proof}
+Let $\lambda$ be a real-linear functional on $\C^n$ with $\lambda(q)=\max_K\lambda$, and
+$\ell$ the complex-linear functional with $\operatorname{Re}\ell=\lambda$. By
+Corollary~\ref{cor:max-const}, $\ell$ is constant on $K$. (a) If $\lambda$ is constant on
+$K$, this applies, so $\operatorname{Im}\ell=-\lambda(i\,\cdot)$ is constant on $K$ as well.
+Thus the space of real-linear functionals constant on $K$ is invariant under
+$\lambda\mapsto\lambda(i\,\cdot)$; its common zero directions form the direction space
+of $S$, which is therefore invariant under multiplication by $i$. (b) If $q$ were not in
+the relative interior of $\operatorname{conv}K$, there would be a real-linear $\lambda$,
+not constant on $K$, with $\lambda(q)=\max_K\lambda$: a supporting affine functional
+on $S$ has the form $x\mapsto\mu(x-q)+c$ with $\mu$ real-linear on the direction space of
+$S$, and any real-linear extension $\lambda$ of $\mu$ to $\C^n$ differs from it by a constant
+on $S$. This contradicts the first sentence.
+\end{proof}
+
+% STATUS: proved (verified 2026-12-21)
+\begin{example}\label{ex:disc}
+Let $K=\overline\D\times\{0\}\subset\C^2$ and $q=(0,0)$. Then $K$ is compact, subanalytic,
+polynomially convex, has empty interior in $\C^2$, and $B_q$ is injective on $\Ainf(K)$.
+Indeed, write a polynomial as $p=\sum_jp_j(z)w^j$; then
+$\partial_z^a\partial_w^jp|_K=j!\,p_j^{(a)}$. If $p^{(\nu)}\to F$ in $\Ainf(K)$, then for each
+$j$ the polynomials $p^{(\nu)}_j$ converge uniformly on $\overline\D$ with all derivatives,
+to a function $\varphi_j$ continuous on $\overline\D$ and holomorphic in $\D$, with
+$f_{(a,j)}=j!\,\varphi_j^{(a)}$ on $\D\times\{0\}$ and, by continuity, $f_{(a,j)}=j!\lim_\nu (p_j^{(\nu)})^{(a)}$ on $K$.
+(Weierstrass: the limit is holomorphic in $\D$ and derivatives converge locally uniformly.)
+If $B_q(F)=0$ then $\varphi_j^{(a)}(0)=0$ for all $a$, so $\varphi_j\equiv0$ on $\D$; then
+$f_{(a,j)}/j!$ is continuous on $\overline\D$ and vanishes on $\D$, hence on $\overline\D$;
+thus $F=0$.
+\end{example}
+
+\subsection{The planar case and one-variable projections}
+
+% STATUS: sketch
+\begin{proposition}\label{prop:planar}
+Let $L\subset\C$ be compact, subanalytic, with connected complement, and $a\in\partial L$.
+Then there is $\Phi\in\Ainf(L)$ with $B_a(\Phi)=0$ whose component $\Phi_0$ has no zeros on
+$L\setminus\{a\}$. In particular Conjecture~\ref{conj:injective} holds for $n=1$.
+\end{proposition}
+\begin{proof}
+\unverified{This is presumably contained in B\"orn's planar paper (J. Funct. Anal.);
+reference to be added.} Sketch. By the curve selection lemma there is an analytic arc
+$\Gamma_0\colon[0,\varepsilon)\to\C$, $\Gamma_0(0)=a$, $\Gamma_0(t)\notin L$ for $t>0$
+\gap{needs source: curve selection for subanalytic sets}; extend it to an arc $\Gamma$ from
+$a$ to $\infty$ in $(\C\setminus L)\cup\{a\}$. Let $\Lambda$ be a branch of $\log(z-a)$ on
+$\C\setminus\Gamma$. Since $\Gamma_0$ has a tangent ray at $a$, the oscillation of
+$\operatorname{Im}\Lambda$ on $\D(a,\rho)\setminus\Gamma$ is at most $2\pi+o(1)$ as
+$\rho\to0$ \gap{not written out}. Hence for suitable $\theta$,
+$\Phi_0=\exp\bigl(-e^{i\theta}e^{-\Lambda/6}\bigr)$ is holomorphic and zero-free on
+$\C\setminus\Gamma$ and $\abs{\Phi_0(z)}\le\exp(-c\abs{z-a}^{-1/6})$ near $a$. By the
+\L ojasiewicz inequality $\dist(z,\Gamma)\ge c\abs{z-a}^N$ for $z\in L$ \gap{needs source;
+uses subanalyticity of $L$ and $\Gamma$}, so by Cauchy estimates all derivatives of
+$\Phi_0$ tend to $0$ at $a$ along a neighbourhood of $L$ of width $\sim\abs{z-a}^N$.
+Approximation: with a cut-off $\chi_\delta$ at scale $\delta$ around $a$ and a cut-off
+$\psi_\delta$ to that neighbourhood, $(1-\chi_\delta)\psi_\delta\Phi_0$ is smooth with
+compact support, its $\dbar$ is $O(\delta^\infty)$ in every $C^k$ norm near $L$, and the
+Cauchy transform splits it into a function holomorphic near $L$ (Runge) plus an error
+tending to $0$ in every $C^k$ norm \gap{estimates not written out}.
+\end{proof}
+
+% STATUS: sketch
+\begin{proposition}\label{prop:projection}
+Let $K\subset\C^n$ be compact and subanalytic, $q\in\hull K$, and $B_q$ injective. Then for
+every polynomial $p$ which is not constant on $K$, $p(q)$ is an interior point of the
+polynomial hull $\hull{p(K)}\subset\C$.
+\end{proposition}
+\begin{proof}
+$L=\hull{p(K)}$ is compact, subanalytic \gap{needs source: images under proper analytic
+maps and complementary components of subanalytic sets are subanalytic}, with connected
+complement, and $p(q)\in L$. If $p(q)\in\partial L$, take $\Phi$ from
+Proposition~\ref{prop:planar} with $a=p(q)$. If $r_\nu\to\Phi$ in $\Ainf(L)$ then
+$r_\nu\circ p$ converges in $\Ainf(K)$ by the chain rule, to an element $F$ with
+$F_0=\Phi_0\circ p$ and $B_q(F)=0$. $F_0\ne0$ at points of $K$ where $p\ne p(q)$.
+\gap{depends on Proposition \ref{prop:planar}}
+\end{proof}
+
+\subsection{What is missing}
+Corollary~\ref{cor:max-const} reduces the injective case to an existence question: if the
+germ of $\hull K$ at $q$ is \emph{not} complex analytic of positive dimension, produce
+$H\in\Ainf(K)$, with $h_0$ nonconstant on $K$, whose modulus is maximal at $q$ (or, via
+Proposition~\ref{prop:projection}, a polynomial $p$, nonconstant on $K$, with
+$p(q)\in\partial\hull{p(K)}$). This is a smooth peak-type problem and it is where
+subanalyticity has to enter; it is open. Note also that injectivity is a global condition:
+for $K=\overline\D\cup[1,2]\subset\C$ and $q=0\in\operatorname{int}\hull K$ the Borel map is
+not injective \gap{sketch only: the jet which is $0$ on $\overline\D$ and
+$e^{-1/(x-1)}$ on $(1,2]$ lies in $\Ainf(K)$}, so the converse of
+Conjecture~\ref{conj:injective} fails even for $n=1$.
+
 \section{Open points and heuristics}
 
 \begin{itemize}

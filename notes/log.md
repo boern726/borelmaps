@@ -6,6 +6,34 @@ Outcome vocabulary: **proved / partial / failed / exploratory / computation / li
 
 ---
 
+## 2026-12-21 — injective case: flat elements from maximum points; posed statement false for n ≥ 2
+**Outcome:** partial
+**Did:**
+- Börn posed: subanalytic K, B_q injective ⇒ K̂ contains an open neighbourhood of q.
+- Found that this fails for n ≥ 2: K = closed disc × {0} ⊂ C^2 (`ex:disc`). Working
+  statement for n ≥ 2: germ of K̂ at q complex analytic of positive dimension.
+- Proved `prop:max-flat`: an element of A^∞(K) whose modulus is maximal at q and which is
+  not constant on K yields a nonzero element flat at q (compose with exp(−(1−ζ)^{-1/2})).
+  Consequences `cor:max-const`, `cor:convex`.
+- Sketched the planar case (`prop:planar`) and the reduction to one-variable projections
+  (`prop:projection`).
+- Noted that injectivity is a global condition (closed disc ∪ segment, sketch only).
+**Result:** `prop:max-flat`, `cor:max-const`, `cor:convex`, `ex:disc` proved. The injective
+conjecture for n ≥ 2 is reduced to a smooth peak-type existence problem, which is open.
+**Verification:** one independent verifier run (fresh agent, statement + proof + allowed
+results only) on `prop:max-flat`, `cor:max-const`, `cor:convex`, `ex:disc`. Verdict for each:
+PASS-WITH-NOTES, first failing step "none", confidence high. Notes (all NOTE level):
+(i) prop:max-flat Step 3 should say that the extension of F_α to K̂ is given by the formula;
+(ii) "complete" should read "closed under limits in the seminorms"; (iii) the reason for
+p_ν(K̂) ⊂ D(0,ρ) should be stated; (iv) cor:max-const: make the contrapositive use explicit;
+(v) cor:convex (b): spell out the passage from an affine functional on S to a real-linear
+functional on C^n; (vi) ex:disc: name Weierstrass' theorem and shorten the last step.
+All six were incorporated as clarifying sentences after the run; no second run was made on
+the edited text. No second model was used.
+**Open:** the peak-type existence problem; which conclusion Börn intends for n ≥ 2.
+**References touched:** none added. Candidates added: curve selection lemma, Łojasiewicz
+inequality, subanalyticity of images and complementary components.
+
 ## 2026-12-18 — project seeded; hull of the Izzo–Stout examples is not smooth
 **Outcome:** partial
 **Did:**

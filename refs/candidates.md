@@ -26,3 +26,8 @@ checklist (fetch the record, confirm the statement) succeeds.
   pages.
 - [ ] Wermer, bounded point derivations on R(X) for Swiss cheeses; Hallstrom; O'Farrell —
   analogy for `prop:bound` — unresolved: everything; recollection only.
+- [ ] Curve selection lemma for subanalytic sets; Łojasiewicz inequality (regular
+  separation of closed subanalytic sets); subanalyticity of images under proper analytic
+  maps and of connected components of complements (Hironaka; Bierstone–Milman, "Semianalytic
+  and subanalytic sets") — needed for `prop:planar`, `prop:projection` — unresolved:
+  everything; recollection only.
