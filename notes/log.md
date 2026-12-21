@@ -31,8 +31,14 @@ functional on C^n; (vi) ex:disc: name Weierstrass' theorem and shorten the last 
 All six were incorporated as clarifying sentences after the run; no second run was made on
 the edited text. No second model was used.
 **Open:** the peak-type existence problem; which conclusion Börn intends for n ≥ 2.
-**References touched:** none added. Candidates added: curve selection lemma, Łojasiewicz
-inequality, subanalyticity of images and complementary components.
+**References touched:** added CordaroEtAl2020, DellaSalaEtAl2020, CordaroEtAl2024 (records
+fetched). Candidates added: curve selection lemma, Łojasiewicz inequality, subanalyticity
+of images and complementary components.
+**Addendum (same day, after Börn's reply):** the peak-function arguments are already in
+Cordaro–Della Sala–Lamel; `cor:max-const` ≈ Corollary 1 and `prop:projection` ≈ Theorem 5 of
+CordaroEtAl2024. Today's "proved" items are therefore re-derivations, not new results.
+Börn: the right injectivity statement is local (local hull, germs of A^∞); obstacle is the
+topology of the germ space (projective and injective limits mixed, no compactness).
 
 ## 2026-12-18 — project seeded; hull of the Izzo–Stout examples is not smooth
 **Outcome:** partial

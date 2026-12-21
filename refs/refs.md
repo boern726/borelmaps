@@ -45,3 +45,34 @@ One block per key in `refs.bib`.
 - **Verified via:** arXiv abs page on 2026-12-17 (title, authors, journal reference
   "Indiana Univ. Math. J., Vol. 61, No. 1 (2012)"; pages not given there).
 - **Note:** no specific statement is relied on.
+
+### CordaroEtAl2024
+- **Used for:** definition of A^∞(K) (closure of polynomials in C(K; formal power series)) and
+  of the Borel map; Conjecture 1 (K compact subanalytic, 0 ∈ K: local Borel map surjective
+  iff no nontrivial analytic disc through 0 in K̂) and Conjecture 2 (Borel map injective iff
+  0 ∈ int K̂); Theorem 5 (K ⊂ L compact, L connected subanalytic, b_{K;L} injective, h ∈ O(L),
+  h(0) = 0, L not in the zero set of h ⇒ h(L) is a neighbourhood of 0) and Corollary 1
+  (maximum principle: h ∈ O(L) with maximal modulus at 0 is constant on L); Theorems 1, 2,
+  3(1) (injectivity ⇒ interior for convex / polyhedral K).
+- **Where:** Introduction (conjectures), Theorems 1, 2, 3, 5, Corollary 1.
+- **Verified via:** USP repository PDF (title page: J. Geom. Anal. (2024) 34:172, DOI) read
+  through a fetch tool, and the univie publication record, on 2026-12-21.
+- **Note:** statements relayed by the fetch tool's paraphrase, not read line by line; exact
+  hypotheses to be checked against the paper. Our `cor:max-const` and `prop:projection`
+  overlap with Corollary 1 and Theorem 5. `ex:disc` contradicts Conjecture 2 as paraphrased
+  (Börn: known; the intended conclusion for the germ version is different).
+
+### CordaroEtAl2020
+- **Used for:** the planar case: alternative for the Borel map at points of K̂, K ⊂ C;
+  interior versus boundary points of K̂.
+- **Where:** abstract.
+- **Verified via:** univie publication record (journal, volume, article number, DOI) and
+  MaRDI record on 2026-12-21.
+- **Note:** paper itself not read. `prop:planar` is presumably contained in it.
+
+### DellaSalaEtAl2020
+- **Used for:** background: Borel map and Borel property for locally integrable structures;
+  peak functions of finite type.
+- **Where:** abstract / introduction.
+- **Verified via:** Springer page and PMC record on 2026-12-21.
+- **Note:** no specific statement relied on.

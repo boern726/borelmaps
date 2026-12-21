@@ -29,7 +29,8 @@ to $\hull K$ with the same sup norm, so $\Ainf(K)=\Ainf(\hull K)$. For $q\in\hul
 \[
   B_q\colon \Ainf(K)\to\C[[x-q]],\qquad B_q(F)=\sum_\alpha \frac{f_\alpha(q)}{\alpha!}(x-q)^\alpha .
 \]
-Background on $\Ainf(K)$ and the Borel map: \unverified{B\"orn's papers; exact references to be added}.
+Background on $\Ainf(K)$ and the Borel map: \cite{CordaroEtAl2020,CordaroEtAl2024}; for
+locally integrable structures \cite{DellaSalaEtAl2020}.
 
 $\D$ is the open unit disc, $\D(a,r)$ the disc of radius $r$ about $a$, $\T^2=(\partial\D)^2$.
 
@@ -286,9 +287,20 @@ $E=X\cup A$, and the fibres of $X$ are totally disconnected with infinitely many
 \section{The injective case}\label{sec:injective}
 
 \subsection{Statements}
-B\"orn's conjecture (2026-12-21): for subanalytic compact $K$, the hull has complex
-structure through $q\in K$ if and only if $B_q$ is not onto; in the special case where
-$B_q$ is injective, the hull should contain an open neighbourhood of $q$.
+The conjectures are stated in \cite{CordaroEtAl2024} for compact subanalytic $K\ni0$:
+Conjecture 1, the local Borel map is surjective iff there is no nontrivial analytic disc
+through $0$ in $\hull K$; Conjecture 2, the Borel map is injective iff $0\in\operatorname{int}\hull K$.
+B\"orn (2026-12-21): the correct form of the injectivity statement needs the local hull and
+the germ version of $\Ainf$; the germ space is a mixed projective/injective limit whose
+topology is not under control without a compactness property.
+
+\textbf{Overlap with the literature.} Corollary~\ref{cor:max-const} and
+Proposition~\ref{prop:projection} below overlap with \cite[Corollary 1 and Theorem 5]{CordaroEtAl2024}
+(maximum principle; $h(L)$ is a neighbourhood of $0$), and the peak function arguments are
+in the work of Cordaro, Della Sala and Lamel. They were re-derived here before the papers
+were looked up and are kept only as the project's working versions. Differences, as far as
+checked: Proposition~\ref{prop:max-flat} assumes neither subanalyticity nor connectedness
+and allows $H\in\Ainf(K)$. \unverified{exact comparison of hypotheses with the paper}
 
 % STATUS: conjectural
 \begin{conjecture}[injective case, as posed]\label{conj:injective}
@@ -422,8 +434,7 @@ Then there is $\Phi\in\Ainf(L)$ with $B_a(\Phi)=0$ whose component $\Phi_0$ has 
 $L\setminus\{a\}$. In particular Conjecture~\ref{conj:injective} holds for $n=1$.
 \end{proposition}
 \begin{proof}
-\unverified{This is presumably contained in B\"orn's planar paper (J. Funct. Anal.);
-reference to be added.} Sketch. By the curve selection lemma there is an analytic arc
+\unverified{This is presumably contained in \cite{CordaroEtAl2020}; not checked.} Sketch. By the curve selection lemma there is an analytic arc
 $\Gamma_0\colon[0,\varepsilon)\to\C$, $\Gamma_0(0)=a$, $\Gamma_0(t)\notin L$ for $t>0$
 \gap{needs source: curve selection for subanalytic sets}; extend it to an arc $\Gamma$ from
 $a$ to $\infty$ in $(\C\setminus L)\cup\{a\}$. Let $\Lambda$ be a branch of $\log(z-a)$ on

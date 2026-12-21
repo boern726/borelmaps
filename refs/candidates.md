@@ -3,9 +3,9 @@
 Never `\cite` from here. Promote to `refs.bib` only after the admission
 checklist (fetch the record, confirm the statement) succeeds.
 
-- [ ] Börn's own papers on A^∞(K) and the Borel map (planar case in J. Funct. Anal.;
-  convergence directions = analytic discs; dual as analytic functionals) — needed for the
-  setting and for the remark after `cor:not-onto` — unresolved: exact references (ask Börn).
+- [ ] Börn's theorem that convergence directions of the Borel image are the analytic discs
+  through the point, and the description of the dual of A^∞(K) — unresolved: which paper,
+  which statement.
 - [ ] Eidelheit's theorem on infinite systems of linear equations in Fréchet spaces
   (surjectivity onto the space of all sequences iff finite-dimensionality condition for
   each seminorm) — needed for the reformulation of surjectivity — unresolved: source and

@@ -31,6 +31,8 @@ nontrivial without analytic discs).
 > choice, special points. It transfers to Σ by restriction (prop:reduction).
 
 ## Proven
+*(All four items below re-derive known results: see CordaroEtAl2024, Corollary 1 and
+Theorem 5. Kept as working versions.)*
 - `prop:max-flat` — if H ∈ A^∞(K), |h_0| ≤ 1 on K, h_0(q) = 1, h_0 ≢ 1 on K, then there is a
   nonzero F ∈ A^∞(K) flat at q (any compact K, any n) (verified 2026-12-21)
 - `cor:max-const` — B_q injective ⇒ every H ∈ A^∞(K) whose modulus is maximal at q is
@@ -70,8 +72,7 @@ nontrivial without analytic discs).
 - Injectivity of the Borel map at q_σ.
 
 ## Next step
-Börn: (1) say which conclusion is intended for n ≥ 2 in the injective case (analytic germ?
-dimension?); (2) confirm the reconstruction of Alexander's Lemma 3 against a readable copy;
+Börn: (1) fix the local (germ) formulation of the injectivity conjecture to work on; (2) confirm the reconstruction of Alexander's Lemma 3 against a readable copy;
 (3) supply references for his papers on A^∞(K). Then Claude: write prop:planar in full, or
 attack the peak-type existence problem in a first test case (K a real-analytic totally
 real surface with boundary, q on it).
